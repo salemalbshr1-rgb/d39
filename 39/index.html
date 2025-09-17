@@ -1,0 +1,402 @@
+- A beautiful navbar  
+- Sections for menu with pricing, images & descriptions  
+- Responsive layout  
+- Background images, embedded video  
+- Buttons, header, and footer  
+- Subtle animations & smooth scroll  
+- Everything in one file!  
+
+Just copy, paste and open in your browser!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Brews & Beans Coffee Menu</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,400|Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');
+      --accent: #c29958;
+      --dark: #2d2a26;
+      --light: #f6f2ea;
+    }
+
+    * {box-sizing: border-box;}
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: var(--main-bg) center/cover fixed no-repeat;
+      color: var(--dark);
+      min-height: 100vh;
+      transition: background 0.5s;
+    }
+
+    nav {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 16px #c2995830;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5em 2em;
+    }
+    nav .logo {
+      font-family: 'Pacifico', cursive;
+      color: var(--accent);
+      font-size: 2em;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 1.5em;
+    }
+    nav ul li a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--accent);
+    }
+
+    header {
+      padding: 6em 2em 5em 2em;
+      text-align: center;
+      background: rgba(255,255,255,0.89);
+      backdrop-filter: blur(1.5px);
+    }
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      margin: 0 0 0.3em 0;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.25em;
+      color: #534b41;
+    }
+
+    .section {
+      margin: 3em auto;
+      max-width: 1100px;
+      background: rgba(255,255,255,0.93);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px #c2995810;
+      padding: 2.5em 2em;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 2em 1.5em;
+    }
+    .menu-item {
+      background: #f8f4ee;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px #c2995830;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.4em;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .15s;
+    }
+    .menu-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 40px #c2995840;
+    }
+    .menu-item img {
+      border-radius: 10px;
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      background: #e2dbc8;
+      margin-bottom: 1em;
+      box-shadow: 0 0 16px #c2995880;
+    }
+    .menu-item h3 {
+      font-size: 1.3em;
+      margin: 0.2em 0 0.3em 0;
+      color: #604313;
+    }
+    .menu-item p {
+      font-size: 1em;
+      color: #6e6257;
+      margin: 0 0 0.8em 0;
+    }
+    .menu-item .price {
+      font-weight: bold;
+      color: var(--accent);
+      font-size: 1.1em;
+      position: absolute;
+      top: 1em;
+      right: 1em;
+      background: #fff8efcc;
+      padding: 0.24em 0.7em;
+      border-radius: 1em;
+      border: 1px dashed var(--accent);
+    }
+    .order-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1em;
+      padding: 0.65em 1.2em;
+      margin-top: 0.7em;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .order-btn:hover {
+      background: #a3782b;
+    }
+    .section-title {
+      text-align: center;
+      color: var(--accent);
+      font-family: 'Pacifico', cursive;
+      font-size: 2.1em;
+      margin-bottom: 1.2em;
+      letter-spacing: 2px;
+    }
+
+    .video-container {
+      text-align: center;
+      margin-bottom: 2.5em;
+    }
+    .video-container iframe {
+      border-radius: 14px;
+      width: 80%;
+      max-width: 560px;
+      aspect-ratio: 16/9;
+      box-shadow: 0 8px 32px #c2995820;
+    }
+
+    footer {
+      margin-top: 4em;
+      color: #fff;
+      background: linear-gradient(90deg,#2d2a26 50%,#684c23 100%);
+      text-align: center;
+      padding: 2em 0 1.5em 0;
+      font-size: 1em;
+      letter-spacing: 1px;
+      border-radius: 1.2em 1.2em 0 0;
+      position:relative;
+    }
+    footer a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 800px) {
+      nav {
+        flex-direction: column;
+        gap: 1em;
+      }
+      .section {
+        padding: 1.5em 0.7em;
+      }
+      header {
+        padding: 4em 0.6em 2em 0.6em;
+      }
+      .video-container iframe {
+        width: 95vw;
+        min-width: 200px;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">Brews & Beans</span>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#video">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <header id="home">
+    <h1>Welcome to Brews & Beans!</h1>
+    <p>
+      Freshly brewed happiness in every cup.<br>
+      Enjoy our hand-picked coffee specialties and tasty treats!
+    </p>
+    <a href="#menu">
+      <button class="order-btn" style="font-size:1.07em;margin-top:1.6em;">
+        View Menu <span style="font-size:1.3em;">☕</span>
+      </button>
+    </a>
+  </header>
+  
+  <section class="section" id="menu">
+    <div class="section-title">Our Menu</div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <span class="price">$3.20</span>
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300&q=80" alt="Espresso">
+        <h3>Espresso</h3>
+        <p>Rich and bold, double shot of the world’s finest beans. Pure coffee bliss!</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$4.00</span>
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=300&q=80" alt="Cappuccino">
+        <h3>Cappuccino</h3>
+        <p>Creamy steamed milk meets aromatic espresso, topped with a cloud of foam.</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$4.50</span>
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=80" alt="Caramel Macchiato">
+        <h3>Caramel Macchiato</h3>
+        <p>Velvety milk, rich espresso, and smooth caramel drizzle. Sweet temptation!</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$3.60</span>
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80" alt="Americano">
+        <h3>Americano</h3>
+        <p>Espresso and hot filtered water for a smooth, robust cup.</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$4.30</span>
+        <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=300&q=80" alt="Hazelnut Latte">
+        <h3>Hazelnut Latte</h3>
+        <p>Espresso blended with creamy milk and a nutty hazelnut twist.</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$3.90</span>
+        <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=300&q=80" alt="Mocha">
+        <h3>Mocha</h3>
+        <p>Chocolate and espresso harmony, with creamy steamed milk on top.</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$2.80</span>
+        <img src="https://images.unsplash.com/photo-1465101178521-c1a9136a3a18?w=300&q=80" alt="Iced Coffee">
+        <h3>Iced Coffee</h3>
+        <p>Brewed cold for smooth flavor, served over ice. Perfect for a hot day!</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$2.20</span>
+        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=300&q=80" alt="Fresh Croissant">
+        <h3>Fresh Croissant</h3>
+        <p>Flaky, buttery, and baked fresh every morning. Great with your coffee!</p>
+        <button class="order-btn">Order</button>
+      </div>
+      <div class="menu-item">
+        <span class="price">$1.80</span>
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=300&q=80" alt="Chocolate Chip Cookie">
+        <h3>Chocolate Chip Cookie</h3>
+        <p>Soft, chewy, and loaded with chocolate chips for a sweet treat.</p>
+        <button class="order-btn">Order</button>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" id="video">
+    <div class="section-title">Our Story &amp; Coffee Making</div>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/M5Nrs8aBqR8?autoplay=0&mute=1&controls=1"
+              allowfullscreen title="Coffee Making Video"></iframe>
+    </div>
+    <p style="text-align:center; color:#7d6846;">
+      We are passionate about sourcing the best beans and crafting the perfect cup for every guest.<br>
+      <strong>Come in, meet our baristas, and savor real coffee culture!</strong>
+    </p>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-title">Contact &amp; Opening Hours</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2em;">
+      <div style="min-width:250px;">
+        <p><strong>Address:</strong><br>
+          123 Aroma Avenue,<br>
+          CoffeeVille, CA 90000
+        </p>
+        <p>
+          <strong>Phone:</strong> <a href="tel:1234567890">123-456-7890</a><br>
+          <strong>Email:</strong> <a href="mailto:hello@brewsbeans.com">hello@brewsbeans.com</a>
+        </p>
+      </div>
+      <div style="min-width:220px;">
+        <p><strong>Opening Hours</strong></p>
+        <table style="font-size:1em;">
+          <tr><td>Mon-Fri:</td><td>7:00am - 6:00pm</td></tr>
+          <tr><td>Saturday:</td><td>8:00am - 8:00pm</td></tr>
+          <tr><td>Sunday:</td><td>8:00am - 4:00pm</td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.4em;">
+      <button class="order-btn" onclick="alert('Thank you! We will get back to you soon.');">Send Message</button>
+    </div>
+  </section>
+  
+  <footer>
+    &copy; 2024 Brews & Beans  |  Designed with <span style="color:#e1783b;font-weight:bold;">&#10084;</span> <br>
+    <a href="#home">Back to Top ↑</a>
+  </footer>
+
+  <script>
+    // Smooth scroll nav and active state
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        document.querySelectorAll('nav ul li a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const id = link.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior: "smooth"});
+        }
+      });
+    });
+
+    // Highlight nav based on scroll
+    window.addEventListener('scroll', function(){
+      const fromTop = window.scrollY + 70;
+      document.querySelectorAll('nav ul li a').forEach(link => {
+        const section = document.getElementById(link.getAttribute('href').slice(1));
+        if(section){
+          if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      });
+    });
+
+    // Simple alert for order buttons
+    document.querySelectorAll('.order-btn').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        if(btn.textContent.toLowerCase().includes('order')){
+          alert('Order placed! We can’t wait to serve you ☕');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
